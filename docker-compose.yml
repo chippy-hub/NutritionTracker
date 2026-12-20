@@ -1,0 +1,37 @@
+services:
+  caltrack:
+    build: .
+    container_name: caltrack
+    restart: unless-stopped
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      - PORT=3000
+      - DATA_DIR=/data
+      - NODE_ENV=production
+    ports:
+      - "127.0.0.1:3000:3000"
+    volumes:
+      - ./data:/data
+
+  # Optional built-in Caddy reverse proxy for automatic HTTPS
+  # Run with: docker compose --profile caddy up -d --build
+  caddy:
+    image: caddy:2-alpine
+    container_name: caltrack-caddy
+    profiles: ["caddy"]
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - caltrack
+
+volumes:
+  caddy_data:
+  caddy_config:

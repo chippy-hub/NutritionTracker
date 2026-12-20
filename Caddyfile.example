@@ -1,0 +1,10 @@
+# Rename this file to `Caddyfile` on your Ubuntu VPS and replace `caltrack.yourdomain.com`
+caltrack.yourdomain.com {
+	encode gzip
+	reverse_proxy caltrack:3000
+}
+
+# Example: Adding future apps for Tim & Christy on the same VPS:
+# notes.yourdomain.com {
+# 	reverse_proxy host.docker.internal:3002
+# }
